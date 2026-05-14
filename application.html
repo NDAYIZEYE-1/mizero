@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MIZERO TSS - Application</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">MIZERO</div>
+      <h1>MIZERO TSS Students Profile System</h1>
+    </div>
+    <nav class="nav-links">
+      <a href="#home" class="nav-link active" data-page="home">Home</a>
+      <a href="#about" class="nav-link" data-page="about">About</a>
+      <a href="#students" class="nav-link" data-page="students">Students</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- HOME -->
+    <section class="card page" id="home">
+      <h2>Home</h2>
+      <p class="muted">Welcome to the Students Profile System. Use the Students page to speak and see your words written in real time.</p>
+      <div class="grid-2">
+        <div class="mini-card">
+          <h3>Color theme</h3>
+          <p>Green header/footer, black text, blue student card, and clean spacing.</p>
+        </div>
+        <div class="mini-card">
+          <h3>Real “wark” (speech → text)</h3>
+          <p>Press <b>Start Listening</b> and your spoken words will be typed here.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="card page" id="about" hidden>
+      <h2>About</h2>
+      <p class="muted">This page describes the system UI and demonstrates speech-to-text writing. Everything works in the browser (no server required).</p>
+      <ul class="list">
+        <li>Speech-to-text using Web Speech API</li>
+        <li>Clean interface matching the provided green/black style</li>
+        <li>Responsive layout</li>
+      </ul>
+    </section>
+
+    <!-- STUDENTS -->
+    <section class="card page" id="students" hidden>
+      <h2>Students information</h2>
+
+      <div class="student-info">
+        <div class="row">
+          <div>
+            <p class="label"><b>Name:</b></p>
+            <p class="value">NDAYIZEYE Leo</p>
+          </div>
+          <div class="actions">
+            <button type="button" id="updateBtn" class="btn">Update info</button>
+          </div>
+        </div>
+        <p class="hint">Tip: speak in a clear voice. If your browser supports speech recognition, the text will appear while you talk.</p>
+      </div>
+
+      <div class="card inner">
+        <div class="speech-header">
+          <div>
+            <h3>Real-time speech writing</h3>
+            <p class="muted small">Your words will be written inside the box below.</p>
+          </div>
+          <div class="speech-buttons">
+            <button type="button" id="startBtn" class="btn btn-primary">Start Listening</button>
+            <button type="button" id="stopBtn" class="btn" disabled>Stop</button>
+            <button type="button" id="clearBtn" class="btn btn-ghost">Clear</button>
+          </div>
+        </div>
+
+        <textarea id="transcript" rows="7" placeholder="Your spoken words will appear here..." aria-label="Transcript"></textarea>
+
+        <div class="statusbar" role="status" aria-live="polite">
+          <span id="statusText">Status: Ready</span>
+          <span id="supportText" class="muted"></span>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" id="submitBtn" class="btn btn-success">Submit</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p id="footerMessage">Submitted successful.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
